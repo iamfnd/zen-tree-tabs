@@ -30,7 +30,7 @@ How Zen Tree Tabs works, and which Zen/Firefox internals it depends on. Read thi
 - Guide lines are a `::before` on nested nodes, drawn in the indent margin with a repeating gradient (one line per level, centred in its column). Tabs sit edge to edge, so lines join up across a subtree.
 - The collapse button and hidden-count badge are injected into `.tab-content` before the close button, not into the favicon stack. The HTML button supports Enter/Space and exposes `aria-expanded`; capture-phase mouse handlers keep collapse clicks out of tab selection/drag handling. The chevron takes no width off-hover, allowing the title to extend; hovering the tab or focusing the button restores its width. Chevron and close/reset widths, padding and opacity ease over 180 ms in both directions; reduced-motion users get instant changes. Close/reset buttons keep their native display rules but shrink off-hover instead of using layout collapse, avoiding a jump in the title.
 - The chevron uses a `currentColor` mask to match the close icon without SVG context-fill crossing an HTML/XUL boundary. The badge centers its text with `text-align` / `align-content` and trims font leading with `text-box: trim-both cap alphabetic`, centering the visible digits rather than the font's line box.
-- Collapsed subtrees are hidden with `ztt-hidden` → `display: none`. Selecting a hidden tab expands its ancestors.
+- Collapsed subtrees are hidden with `ztt-hidden` → `display: none !important`, scoped to `#tabbrowser-tabs` to outrank Zen 1.26b's `display: flex !important` on tab rows. Selecting a hidden tab expands its ancestors.
 
 Renders are batched with `requestAnimationFrame` (`scheduleRender`).
 

@@ -7,8 +7,8 @@
   --ztt-accent: var(--zen-primary-color);
 }
 
-/* Nodes are tabs or whole split views (Zen's split-view tab group). */
-:is(.tabbrowser-tab, tab-group[split-view-group])[ztt-hidden] {
+/* Outrank Zen's #tabbrowser-tabs .tabbrowser-tab { display: flex !important }. */
+#tabbrowser-tabs :is(.tabbrowser-tab, tab-group[split-view-group])[ztt-hidden] {
   display: none !important;
 }
 
